@@ -55,11 +55,7 @@ function choosePhoto(onPicked: (uri: string) => void) {
   };
 
   const fromGallery = async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
-      Alert.alert('Permission needed', 'Please allow photo access to add a picture.');
-      return;
-    }
+    // The system photo picker needs no storage/media permission.
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: true,
